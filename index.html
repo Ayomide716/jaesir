@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAESIR journal website</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap bar">
+    <a class="mark" href="#home" data-go="home" aria-label="JAESIR home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path id="gearmark" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      JAESIR
+    </a>
+    <nav aria-label="Main">
+      <a href="#about" data-go="about">About</a>
+      <a href="#board" data-go="board">Editorial board</a>
+      <a href="#authors" data-go="authors">For authors</a>
+      <a href="#templates" data-go="templates">Templates</a>
+      <a href="#issues" data-go="issues">Issues</a>
+      <a href="#ethics" data-go="ethics">Ethics</a>
+      <a href="#contact" data-go="contact">Contact</a>
+      <span class="ind" aria-hidden="true"></span>
+    </nav>
+    <a class="cta" href="#submit" data-go="submit">Submit a manuscript</a>
+    <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
+  </div>
+</header>
+<div class="sheet" id="sheet">
+    <a href="#home" data-go="home" style="--i:0">Home</a>
+    <a href="#about" data-go="about" style="--i:1">About</a>
+    <a href="#board" data-go="board" style="--i:2">Editorial board</a>
+    <a href="#authors" data-go="authors" style="--i:3">For authors</a>
+    <a href="#templates" data-go="templates" style="--i:4">Templates</a>
+    <a href="#issues" data-go="issues" style="--i:5">Issues</a>
+    <a href="#ethics" data-go="ethics" style="--i:6">Ethics</a>
+    <a href="#contact" data-go="contact" style="--i:7">Contact</a>
+    <a class="cta" href="#submit" data-go="submit" style="--i:8">Submit a manuscript</a>
+  </div>
+
+<main>
+
+<!-- HOME -->
+<div class="view" data-view="home">
+  <div class="wrap hero" id="hero">
+    <div class="in-hero">
+      <p class="org" style="--i:0">Published by the Faculty of Engineering and Technology, Ambrose Alli University, Ekpoma, Nigeria</p>
+      <h1 style="--i:1">Journal of Applied Engineering Sciences and Interdisciplinary Research</h1>
+      <p class="lede" style="--i:2">A peer-reviewed, open-access quarterly for original research in engineering and the fields it works alongside, with a focus on solutions that hold up in the real world.</p>
+      <div class="acts" style="--i:3">
+        <a class="cta" href="#submit" data-go="submit">Submit a manuscript</a>
+        <a class="ghost" href="#authors" data-go="authors">Read the author guidelines</a>
+      </div>
+      <dl class="facts" style="--i:4">
+        <div><dt>ISSN</dt><dd>3156-4801</dd></div>
+        <div><dt>Frequency</dt><dd>Quarterly</dd></div>
+        <div><dt>Access</dt><dd>Open</dd></div>
+        <div><dt>Review</dt><dd>Peer reviewed</dd></div>
+      </dl>
+    </div>
+    <div class="drawing" aria-hidden="true">
+      <svg viewBox="0 0 560 560">
+        <defs>
+          <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+        </defs>
+        <rect class="gridbg" x="0" y="0" width="560" height="560" fill="url(#g)" rx="14"/>
+        <!-- centre lines -->
+        <path class="dr cl" pathLength="1" style="--d:.1s;--t:1.2s" d="M120 236H440" stroke-dasharray="1"/>
+        <path class="dr cl" pathLength="1" style="--d:.2s;--t:1.2s" d="M280 76V396"/>
+        <!-- gear -->
+        <g class="spin">
+          <path class="dr" id="gear" pathLength="1" style="--d:.35s;--t:2.2s"/>
+          <circle class="dr" pathLength="1" style="--d:.9s" cx="280" cy="236" r="42"/>
+          <circle class="dr thin" pathLength="1" style="--d:1.1s" cx="280" cy="236" r="18"/>
+          <g id="holes"></g>
+        </g>
+        <!-- dimension -->
+        <path class="dr acc" pathLength="1" style="--d:1.6s;--t:1s" d="M146 400V420M414 400V420M150 412H410"/>
+        <path class="dr acc" pathLength="1" style="--d:2s;--t:.5s" d="M158 407L150 412L158 417M402 407L410 412L402 417"/>
+        <text class="lbl acc" style="--d:2.1s" x="280" y="406" text-anchor="middle">Ø 260</text>
+        <!-- chemical: benzene -->
+        <path class="dr" pathLength="1" style="--d:.8s" d="M84 46L114 63.5V98.5L84 116L54 98.5V63.5Z"/>
+        <circle class="dr thin" pathLength="1" style="--d:1.3s" cx="84" cy="81" r="19"/>
+        <path class="dr thin" pathLength="1" style="--d:1.5s" d="M114 63.5L136 51M54 98.5L32 111"/>
+        <text class="lbl" style="--d:2.2s" x="84" y="142" text-anchor="middle">Chemical</text>
+        <!-- electrical: circuit -->
+        <path class="dr" id="wire" pathLength="1" style="--d:1s;--t:1.8s" d="M414 236H486V176L476 170L496 160L476 150L496 140L476 130L486 124V74H448"/>
+        <path class="dr" pathLength="1" style="--d:2.2s;--t:.6s" d="M448 58V90M440 64V84"/>
+        <path class="dr" pathLength="1" style="--d:2.4s;--t:.6s" d="M440 74H404"/>
+        <circle class="dr dot" style="--d:1.2s" cx="414" cy="236" r="3.5"/>
+        <circle class="dr dot" style="--d:2.6s" cx="404" cy="74" r="3.5"/>
+        <text class="lbl" style="--d:2.4s" x="466" y="154" text-anchor="end">Electrical</text>
+        <circle class="pulse" r="3" opacity="0"><animateMotion dur="5.5s" begin="3.4s" repeatCount="indefinite" path="M414 236H486V176L476 170L496 160L476 150L496 140L476 130L486 124V74H448"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.85;1" dur="5.5s" begin="3.4s" repeatCount="indefinite"/></circle>
+        <!-- civil: truss -->
+        <path class="dr" pathLength="1" style="--d:1.4s;--t:1.8s" d="M40 496H520M80 456H480"/>
+        <path class="dr thin" pathLength="1" style="--d:1.8s;--t:1.6s" d="M40 496L80 456L120 496L160 456L200 496L240 456L280 496L320 456L360 496L400 456L440 496L480 456L520 496"/>
+        <path class="dr thin" pathLength="1" style="--d:2.2s;--t:.8s" d="M40 496L30 512H50ZM520 496L510 512H530Z"/>
+        <text class="lbl" style="--d:2.6s" x="40" y="446">Civil</text>
+        <text class="lbl" style="--d:2.3s" x="166" y="104">Mechanical</text>
+        <path class="dr acc" pathLength="1" style="--d:2.4s;--t:.6s" d="M216 110L238 136"/>
+        <!-- title block -->
+        <path class="dr thin" pathLength="1" style="--d:2.4s;--t:1s" d="M344 520H552V552H344ZM430 520V552"/>
+        <text class="ttl" style="--d:2.9s" x="354" y="541">JAESIR</text>
+        <text class="lbl" style="--d:3s" x="440" y="541">Vol. 1, Issue 1</text>
+      </svg>
+    </div>
+  </div>
+
+  <section class="band navy">
+    <div class="wrap cfp">
+      <div class="rv">
+        <h2>Volume 1, Issue 1 is open for papers</h2>
+        <p class="sub">We invite original research articles, reviews and case studies from researchers, academics and practitioners. Send work that has not been published or submitted elsewhere.</p>
+        <a class="cta" href="#authors" data-go="authors">Prepare your submission</a>
+      </div>
+      <ul class="reqs rv" style="--i:1">
+        <li><b>Abstract</b><span>150 to 300 words, structured</span></li>
+        <li><b>Keywords</b><span>4 to 6 relevant keywords</span></li>
+        <li><b>References</b><span>Vancouver style</span></li>
+        <li><b>Submission</b><span>Online form or email to jesafet@aauekpoma.edu.ng</span></li>
+        <li><b>Deadline</b><span>28 February 2027</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="rv">What we publish</h2>
+        <p class="sub rv" style="--i:1">Research across the main engineering disciplines, and the work that happens where they meet.</p>
+      </div>
+      <ul class="fields" id="fields"></ul>
+    </div>
+  </section>
+
+  <section class="band soft">
+    <div class="wrap">
+      <div class="head"><h2 class="rv">Why publish with JAESIR</h2></div>
+      <div class="why" id="why"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="rv">From manuscript to publication</h2>
+        <p class="sub rv" style="--i:1">Fees are in naira. The publication fee is due only after your paper is accepted.</p>
+      </div>
+      <ol class="steps rv" id="steps"><span class="track" aria-hidden="true"><i></i></span></ol>
+    </div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div class="view page" data-view="about" hidden>
+  <div class="wrap">
+    <h1 class="rv">About the journal</h1>
+    <p class="intro rv" style="--i:1">JAESIR is the official journal of the Faculty of Engineering and Technology, Ambrose Alli University, Ekpoma. It publishes peer-reviewed research in engineering four times a year, in print and online, with open access.</p>
+    <div class="cols rv">
+      <h2>Vision and mission</h2>
+      <div class="vm">
+        <div><span>Vision</span><p>Advancing engineering knowledge for a sustainable future.</p></div>
+        <div><span>Mission</span><p>Becoming a globally acclaimed source of scientific and engineering research that tangibly adds value to humanity.</p></div>
+      </div>
+    </div>
+    <div class="cols rv">
+      <h2>Aims and scope</h2>
+      <div class="prose">
+        <p>JAESIR shares original research, encourages scholarly exchange and advances engineering knowledge with practical value to society and sustainable development. Each paper should ask a clear research question and support its conclusions with sound methods and credible evidence.</p>
+        <p>The title revives the Faculty&rsquo;s earlier journal, last published in 2016. The journal welcomes research articles, review articles, short communications and engineering case studies.</p>
+      </div>
+    </div>
+    <div class="cols rv">
+      <h2>Subject areas</h2>
+      <div><ul class="tags" id="areas"></ul><p class="note">Submissions are not limited to these areas.</p></div>
+    </div>
+    <div class="cols rv">
+      <h2>Journal facts</h2>
+      <dl class="kv">
+        <div><dt>Full title</dt><dd>Journal of Applied Engineering Sciences and Interdisciplinary Research</dd></div>
+        <div><dt>Abbreviation</dt><dd>JAESIR</dd></div>
+        <div><dt>Print ISSN</dt><dd>3156-4801</dd></div>
+        <div><dt>Publisher</dt><dd>Faculty of Engineering and Technology, Ambrose Alli University, Ekpoma, Edo State, Nigeria</dd></div>
+        <div><dt>Frequency</dt><dd>Quarterly, one volume a year</dd></div>
+        <div><dt>Access</dt><dd>Open access, published online and in print</dd></div>
+        <div><dt>Review</dt><dd>Double-blind peer review</dd></div>
+        <div><dt>Reference style</dt><dd>Vancouver</dd></div>
+        <div><dt>Email</dt><dd><a class="mail" href="mailto:jesafet@aauekpoma.edu.ng">jesafet@aauekpoma.edu.ng</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</div>
+
+<!-- BOARD -->
+<div class="view page" data-view="board" hidden>
+  <div class="wrap">
+    <h1 class="rv">Editorial board</h1>
+    <p class="intro rv" style="--i:1">The editors and scholars who guide JAESIR and look after the quality of what it publishes.</p>
+    <div class="cols rv">
+      <h2>Editorial leadership</h2>
+      <div class="vm">
+        <div><span>Editor-in-Chief</span><p>Engr. Prof. Emmanuel Ufuah</p><span style="display:block;margin-top:4px">Dean of the Faculty of Engineering and Technology</span><span style="display:block;margin-top:14px;font-size:15px">Provides editorial leadership and makes sure the journal&rsquo;s decisions align with its vision and mission.</span></div>
+        <div><span>Managing Editor</span><p>Engr. Prof. Amiebenomo Sebastian Oaihimire</p><span style="display:block;margin-top:14px;font-size:15px">Coordinates day-to-day operations, records, communications and production under the Editor-in-Chief&rsquo;s direction.</span></div>
+      </div>
+    </div>
+    <div class="cols rv">
+      <h2>Board members</h2>
+      <div><ul class="board" id="board"></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTHORS -->
+<div class="view page" data-view="authors" hidden>
+  <div class="wrap">
+    <h1 class="rv">For authors</h1>
+    <p class="intro rv" style="--i:1">How to prepare, send and revise a manuscript for JAESIR. The full author guidelines and forms are on the <a href="#templates" data-go="templates">templates page</a>.</p>
+    <div class="cols rv">
+      <h2>Article types</h2>
+      <ul class="types" id="types"></ul>
+    </div>
+    <div class="cols rv">
+      <h2>Preparing your manuscript</h2>
+      <div class="prose"><ul>
+        <li>Write in clear academic English and prepare the file in Microsoft Word (.doc or .docx), using the journal&rsquo;s manuscript template.</li>
+        <li>Use A4 paper with 2.5 cm left and top margins and 2.0 cm right and bottom margins.</li>
+        <li>Set the main text in 12-point Times New Roman, single spaced and justified.</li>
+        <li>Number headings consistently, for example 1. INTRODUCTION, 2.1. Materials.</li>
+        <li>Number every table, figure and equation, cite each in the text and define every symbol with its unit.</li>
+      </ul></div>
+    </div>
+    <div class="cols rv">
+      <h2>Title page and authors</h2>
+      <div class="prose"><ul>
+        <li>Give each author&rsquo;s full name, department, institution, city and country.</li>
+        <li>Mark the corresponding author with an asterisk and give their email address.</li>
+        <li>The corresponding author must give a verified <a href="https://orcid.org/">ORCID iD</a>. Co-authors are strongly encouraged to give one.</li>
+        <li>Review is double-blind, so send the title page as a separate file and remove names, affiliations and acknowledgements from the review copy.</li>
+      </ul></div>
+    </div>
+    <div class="cols rv">
+      <h2>Abstract and keywords</h2>
+      <div>
+        <div class="prose"><p>Write a structured abstract of 150 to 300 words with no citations, figures, tables or equations, followed by 4 to 6 keywords separated by semicolons.</p></div>
+        <dl class="abs" id="abs"></dl>
+      </div>
+    </div>
+    <div class="cols rv">
+      <h2>References</h2>
+      <div class="prose">
+        <p>Use the Vancouver style only. Number references in the order they are first cited and show them in square brackets, such as [1]. List surnames with initials and no full stops, and give the first six authors before &ldquo;et al.&rdquo;</p>
+        <p class="ref">Zalba B, Mar&iacute;n JM, Cabeza LF, Mehling H. Review on thermal energy storage with phase change: materials, heat transfer analysis and applications. Appl Therm Eng. 2003;23(3):251&ndash;83.</p>
+      </div>
+    </div>
+    <div class="cols rv">
+      <h2>Review and decisions</h2>
+      <div class="prose"><ul>
+        <li>Every submission is screened for scope, completeness, format, originality and ethics before peer review.</li>
+        <li>The similarity benchmark for published articles is 15%, and the highest accepted AI involvement score is 25%. Editors treat these scores as prompts to look closer, not as verdicts.</li>
+        <li>Decisions are accept, minor revision, major revision, revise and resubmit, or reject. The Editor-in-Chief makes the final decision.</li>
+        <li>With a revised manuscript, send a point-by-point response to each reviewer comment.</li>
+      </ul></div>
+    </div>
+    <div class="cols rv">
+      <h2>Assessment and fees</h2>
+      <div>
+        <div class="fees">
+          <div><span>Manuscript assessment</span><b>&#8358;7,500</b><span>Covers peer review, paid when you submit</span></div>
+          <div><span>Publication</span><b>&#8358;30,000</b><span>Paid only after acceptance, hard copy not included</span></div>
+        </div>
+        <p class="note">The editorial office sends payment instructions. Paying a fee does not guarantee acceptance.</p>
+      </div>
+    </div>
+    <div class="cols rv" id="send">
+      <h2>Send your manuscript</h2>
+      <div class="prose">
+        <p>You can submit in two ways. <a href="#submit" data-go="submit">Use the online submission form</a>, or email your submission to <a class="mail" href="mailto:jesafet@aauekpoma.edu.ng">jesafet@aauekpoma.edu.ng</a> with the subject line &ldquo;JAESIR Manuscript Submission&rdquo;. Please include:</p>
+        <ul>
+          <li>the title page</li>
+          <li>the anonymised manuscript for review</li>
+          <li>the completed author declaration and submission checklist</li>
+          <li>figures or supplementary files that are not embedded</li>
+          <li>any permissions or ethics approval documents</li>
+        </ul>
+        <p>The editorial office will acknowledge your submission and give it a manuscript number.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TEMPLATES -->
+<div class="view page" data-view="templates" hidden>
+  <div class="wrap">
+    <h1 class="rv">Templates and forms</h1>
+    <p class="intro rv" style="--i:1">Download these before you submit. Every submission needs the manuscript template and a completed author declaration and checklist.</p>
+    <div class="cols rv">
+      <h2>Files</h2>
+      <div><ul class="files" id="files"></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- ISSUES -->
+<div class="view page" data-view="issues" hidden>
+  <div class="wrap">
+    <h1 class="rv">Issues</h1>
+    <div class="issue rv" style="--i:1">
+      <div class="cover">
+        <small>JAESIR</small>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#gearmark"/><circle cx="16" cy="16" r="4.2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        <div><strong>Volume 1, Issue 1</strong><br><small>Call for papers open</small></div>
+      </div>
+      <div>
+        <h2>The first issue is being prepared</h2>
+        <p class="intro">Accepted papers will appear here as soon as they are published, each with its own page and PDF. Past issues will be listed here once the archive begins.</p>
+        <div class="acts" style="margin-top:28px">
+          <a class="cta" href="#submit" data-go="submit">Submit to the first issue</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUBMIT -->
+<div class="view page" data-view="submit" hidden>
+  <div class="wrap">
+    <h1 class="rv">Submit a manuscript</h1>
+    <p class="intro rv" style="--i:1">Send your paper to JAESIR online, or by email if you prefer. Both reach the same editorial office.</p>
+    <div class="ways rv" style="--i:2">
+      <a class="way on" href="#form" data-scroll="form"><b>Online form</b><span>Fill in the details below and attach your files.</span></a>
+      <div class="way"><b>By email</b><span>Send everything to <a class="mail" href="mailto:jesafet@aauekpoma.edu.ng?subject=JAESIR%20Manuscript%20Submission">jesafet@aauekpoma.edu.ng</a> with the subject &ldquo;JAESIR Manuscript Submission&rdquo;.</span></div>
+    </div>
+    <form class="sub rv" id="form" action="/api/submit" method="POST" enctype="multipart/form-data" novalidate>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <fieldset>
+        <legend>Corresponding author</legend>
+        <div class="grid">
+          <label class="f">Full name<input name="Corresponding author" autocomplete="name" required></label>
+          <label class="f">Email<input type="email" name="email" autocomplete="email" required></label>
+          <label class="f">Phone <i>optional</i><input type="tel" name="Phone" autocomplete="tel"></label>
+          <label class="f">ORCID iD<input name="ORCID iD" placeholder="0000-0000-0000-0000" pattern="[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9Xx]" required></label>
+          <label class="f full">Department, institution, city and country<input name="Affiliation" autocomplete="organization" required></label>
+          <label class="f full">Co-authors <i>optional</i><textarea name="Co-authors" rows="3" placeholder="One per line, with affiliation"></textarea></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Manuscript</legend>
+        <div class="grid">
+          <label class="f full">Title<input name="Title" required></label>
+          <label class="f">Article type<select name="Article type" required><option value="">Choose a type</option><option>Research article</option><option>Review article</option><option>Short communication</option><option>Engineering case study</option></select></label>
+          <label class="f">Subject area<select name="Subject area" id="area" required><option value="">Choose an area</option></select></label>
+          <label class="f full">Abstract <i id="wc">0 of 150 to 300 words</i><textarea name="Abstract" id="abstract" rows="7" required></textarea></label>
+          <label class="f full">Keywords <i>4 to 6, separated by semicolons</i><input name="Keywords" id="kw" required></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Files</legend>
+        <p class="hint">Use Word files (.doc or .docx). All files together can be up to 4 MB. <a href="#templates" data-go="templates">Get the template and declaration form</a>.</p>
+        <div class="drops">
+          <label class="drop"><input type="file" name="Manuscript" accept=".doc,.docx" required><b>Anonymised manuscript</b><span>Required</span></label>
+          <label class="drop"><input type="file" name="Title page" accept=".doc,.docx,.pdf" required><b>Title page</b><span>Required</span></label>
+          <label class="drop"><input type="file" name="Declaration and checklist" accept=".doc,.docx,.pdf" required><b>Signed declaration and checklist</b><span>Required</span></label>
+          <label class="drop"><input type="file" name="Supplementary files" accept=".doc,.docx,.pdf,.zip,.png,.jpg,.jpeg"><b>Figures or supplementary files</b><span>Optional</span></label>
+        </div>
+        <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+        <p class="hint" id="size">0.0 MB of 4 MB used</p>
+      </fieldset>
+      <label class="check"><input type="checkbox" name="Declaration" value="Confirmed" required><span>I confirm that this work is original, is not under consideration elsewhere, and that all authors have approved its submission. I understand the &#8358;7,500 assessment fee and that paying it does not guarantee acceptance.</span></label>
+      <div class="send">
+        <button class="cta" type="submit" id="go">Submit manuscript</button>
+        <p class="err" id="err" role="alert"></p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- SUBMITTED -->
+<div class="view page" data-view="submitted" hidden>
+  <div class="wrap done">
+    <svg class="tick" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M19 33l9 9 17-19"/></svg>
+    <h1>Your manuscript is on its way</h1>
+    <p class="intro">The editorial office will acknowledge your submission and send you a manuscript number. If you don&rsquo;t hear back within a week, write to <a class="mail" href="mailto:jesafet@aauekpoma.edu.ng">jesafet@aauekpoma.edu.ng</a>.</p>
+    <div class="acts" style="margin-top:28px;justify-content:center"><a class="cta" href="#home" data-go="home">Back to the journal</a></div>
+  </div>
+</div>
+
+<!-- ETHICS -->
+<div class="view page" data-view="ethics" hidden>
+  <div class="wrap">
+    <h1 class="rv">Publication ethics</h1>
+    <p class="intro rv" style="--i:1">A summary of the standards JAESIR holds authors, reviewers and editors to. The full Editorial and Publication Ethics Policy is on the <a href="#templates" data-go="templates">templates page</a>.</p>
+    <div class="cols rv">
+      <h2>Our policies</h2>
+      <div class="acc-list" id="ethics"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="view page" data-view="contact" hidden>
+  <div class="wrap">
+    <h1 class="rv">Contact the editorial office</h1>
+    <p class="intro rv" style="--i:1">Questions about a submission, a review or the journal itself. Please use only this address for submissions.</p>
+    <div class="contact">
+      <div class="rv"><h3>Email</h3><p><a class="mail" href="mailto:jesafet@aauekpoma.edu.ng">jesafet@aauekpoma.edu.ng</a></p></div>
+      <div class="rv" style="--i:1"><h3>Phone</h3><p><a class="mail" href="tel:+2349065690607">0906 569 0607</a><br><a class="mail" href="tel:+2347011685343">0701 168 5343</a></p></div>
+      <div class="rv" style="--i:2"><h3>Address</h3><p>Faculty of Engineering and Technology, Ambrose Alli University, Ekpoma, Edo State, Nigeria</p></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="mark" href="#home" data-go="home"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#gearmark"/><circle cx="16" cy="16" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>JAESIR</a>
+        <p>Advancing engineering knowledge for a sustainable future.</p>
+      </div>
+      <div><h3>Journal</h3><ul><li><a href="#about" data-go="about">About</a></li><li><a href="#board" data-go="board">Editorial board</a></li><li><a href="#issues" data-go="issues">Issues</a></li><li><a href="#ethics" data-go="ethics">Ethics</a></li></ul></div>
+      <div><h3>Authors</h3><ul><li><a href="#authors" data-go="authors">Guidelines</a></li><li><a href="#templates" data-go="templates">Templates</a></li><li><a href="#submit" data-go="submit">Submit</a></li><li><a href="#contact" data-go="contact">Contact</a></li></ul></div>
+    </div>
+    <p class="fine">ISSN 3156-4801. Published by the Faculty of Engineering and Technology, Ambrose Alli University, Ekpoma, Nigeria.</p>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
