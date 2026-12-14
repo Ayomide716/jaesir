@@ -1,0 +1,62 @@
+// JAESIR manuscript submissions: sends the form and its files to the journal through Brevo.
+const TO = { email: 'jesafet@aauekpoma.edu.ng', name: 'JAESIR Editorial Office' };
+const CC = { email: 'ayomidefamoyegun1@gmail.com', name: 'Ayomide' };
+const FROM = { email: 'ayomidefamoyegun1@gmail.com', name: 'JAESIR website' };
+const MAX = 4 * 1024 * 1024;
+const OK_EXT = /\.(docx?|pdf|zip|png|jpe?g)$/i;
+const FIELDS = ['Corresponding author', 'email', 'Phone', 'ORCID iD', 'Affiliation', 'Co-authors', 'Title', 'Article type', 'Subject area', 'Abstract', 'Keywords', 'Declaration'];
+const FILES = ['Manuscript', 'Title page', 'Declaration and checklist', 'Supplementary files'];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+
+export async function POST(request) {
+  const key = process.env.BREVO_API_KEY;
+  if (!key) return json({ ok: false, error: 'Online submission is not switched on yet. Please email your manuscript to jesafet@aauekpoma.edu.ng.' }, 503);
+  let form;
+  try { form = await request.formData(); } catch { return json({ ok: false, error: 'The form could not be read. Please try again.' }, 400); }
+  if (form.get('_honey')) { console.warn('Dropped: hidden spam field was filled'); return json({ ok: true }); }
+
+  const val = n => (form.get(n) || '').toString().trim();
+  const author = val('Corresponding author'), email = val('email'), title = val('Title');
+  if (!author || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !title) { console.warn('Rejected: missing name, email or title'); return json({ ok: false, error: 'Please fill in your name, email and the manuscript title.' }, 400); }
+
+  const attachment = [];
+  let total = 0;
+  for (const n of FILES) {
+    for (const f of form.getAll(n)) {
+      if (!f || typeof f === 'string' || !f.size) continue;
+      if (!OK_EXT.test(f.name)) return json({ ok: false, error: `${f.name} is not an accepted file type. Please use Word, PDF, ZIP or image files.` }, 400);
+      total += f.size;
+      if (total > MAX) return json({ ok: false, error: 'The files add up to more than 4 MB. Please make them smaller, or email them to jesafet@aauekpoma.edu.ng.' }, 413);
+      const buf = Buffer.from(await f.arrayBuffer());
+      attachment.push({ name: `${n} - ${f.name}`, content: buf.toString('base64') });
+    }
+  }
+  if (attachment.length < 3) return console.warn('Rejected: fewer than 3 files'), json({ ok: false, error: 'Please attach the manuscript, the title page and the signed declaration.' }, 400);
+
+  const rows = FIELDS.map(n => `<tr><td style="padding:8px 12px;border:1px solid #dfe5ef;font-weight:600;vertical-align:top;white-space:nowrap">${esc(n)}</td><td style="padding:8px 12px;border:1px solid #dfe5ef;white-space:pre-wrap">${esc(val(n)) || '&mdash;'}</td></tr>`).join('');
+  const files = attachment.map(a => `<li>${esc(a.name)}</li>`).join('');
+  const htmlContent = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#0b1f44"><p>A new manuscript was submitted through the JAESIR website.</p><table style="border-collapse:collapse;margin:12px 0">${rows}</table><p><b>Attached files</b></p><ul>${files}</ul><p style="color:#53607a;font-size:13px">Reply to this email to reach the corresponding author.</p></div>`;
+
+  const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: { 'api-key': key, 'content-type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify({
+      sender: FROM,
+      to: [TO],
+      cc: [CC],
+      replyTo: { email, name: author },
+      subject: `JAESIR Manuscript Submission: ${title}`.slice(0, 250),
+      htmlContent,
+      attachment,
+      tags: ['jaesir-submission']
+    })
+  });
+  if (!r.ok) {
+    console.error('Brevo error', r.status, await r.text().catch(() => ''));
+    return json({ ok: false, error: 'Your manuscript could not be sent just now. Please try again, or email it to jesafet@aauekpoma.edu.ng.' }, 502);
+  }
+  const sent = await r.json().catch(() => ({}));
+  console.log('Sent to journal via Brevo', r.status, sent.messageId || '', attachment.length, 'files', total, 'bytes');
+  return json({ ok: true });
+}
